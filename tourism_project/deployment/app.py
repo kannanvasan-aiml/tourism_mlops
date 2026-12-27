@@ -4,8 +4,6 @@ import pandas as pd
 import joblib
 
 # Load the model committed by the pipeline (sits next to this file)
-model_path = os.path.join(os.path.dirname(__file__), "toursim_pred_model_v1.joblib")
-model = joblib.load(model_path)
 
 
 # ✅ MUST BE FIRST STREAMLIT COMMAND
@@ -18,10 +16,8 @@ st.set_page_config(
 # ---------- Load Model ----------
 @st.cache_resource
 def load_model():
-    model_path = hf_hub_download(
-        repo_id="yashaswinigopalan/Tourism-Package-Prediction",
-        filename="toursim_pred_model_v1.joblib"
-    )
+    model_path = os.path.join(os.path.dirname(__file__), "toursim_pred_model_v1.joblib")
+    model = joblib.load(model_path)
     return joblib.load(model_path)
 
 model = load_model()
