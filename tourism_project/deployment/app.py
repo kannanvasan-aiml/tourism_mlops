@@ -1,7 +1,12 @@
+import os
 import streamlit as st
 import pandas as pd
-from huggingface_hub import hf_hub_download
 import joblib
+
+# Load the model committed by the pipeline (sits next to this file)
+model_path = os.path.join(os.path.dirname(__file__), "tourism_package_v1.joblib")
+model = joblib.load(model_path)
+
 
 # ✅ MUST BE FIRST STREAMLIT COMMAND
 st.set_page_config(
