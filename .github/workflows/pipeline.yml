@@ -1,4 +1,4 @@
-name: Week 3 Practice CI/CD Pipeline
+name: Tourism CI/CD Pipeline
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: registered-data
-          path: tourism_project/data/playstore_revenue_analysis.csv
+          path: tourism_project/data/tourism.csv
 
   # ---------- JOB 2: Data Preparation ----------
   data-preparation:
